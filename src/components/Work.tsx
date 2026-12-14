@@ -45,6 +45,11 @@ function Card({ project, index, downloads }: { project: Project; index: number; 
             Live ↗
           </a>
         )}
+        {project.blog && (
+          <a href={project.blog} target="_blank" rel="noopener">
+            Write-up ↗
+          </a>
+        )}
       </div>
     </motion.article>
   )

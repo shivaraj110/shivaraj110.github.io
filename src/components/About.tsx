@@ -3,16 +3,8 @@ import { motion } from 'motion/react'
 import { photo, setup, skills } from '../data/profile'
 
 const facts: [string, React.ReactNode][] = [
-  [
-    'Role',
-    <>
-      Software Engineer,{' '}
-      <a href="https://emp0.com" target="_blank" rel="noopener">
-        EMP0
-      </a>
-    </>,
-  ],
-  ['Since', 'Jan 2026 – present'],
+  ['Role', 'Freelance Software Engineer'],
+  ['Status', 'Independent, open to projects'],
   ...setup,
 ]
 
@@ -35,8 +27,8 @@ export function About() {
         <div className="about-intro">
           {!imgFailed && <img src={photo} alt="Shivaraj" className="portrait" onError={() => setImgFailed(true)} />}
           <p className="text-lg" style={{ margin: 0 }}>
-            Software engineer at EMP0, building agentic workflows. Outside of work I make web apps, CLI tools and mobile
-            applications — primarily in TypeScript, increasingly in Rust. Neovim enthusiast.
+            Freelance software engineer. I build agentic workflows, web apps, CLI tools and mobile applications for
+            clients — primarily in TypeScript, increasingly in Rust. Neovim enthusiast.
           </p>
         </div>
         <div>

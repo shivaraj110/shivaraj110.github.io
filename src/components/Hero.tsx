@@ -22,7 +22,7 @@ export function Hero() {
       >
         <div style={{ display: 'flex', flexDirection: 'column', gap: 40 }}>
           <p className="text-md" style={{ margin: 0, maxWidth: 400 }}>
-            Shivaraj is a software engineer building web apps, CLI tools and mobile applications, mostly in TypeScript and
+            Shivaraj is a freelance software engineer building web apps, CLI tools and mobile applications, mostly in TypeScript and
             Rust.
           </p>
           <Clock />
