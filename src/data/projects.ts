@@ -9,7 +9,6 @@ export interface Project {
   npm?: string
   // link to a blog post about the project
   blog?: string
-  freelance?: boolean
 }
 
 export const projects: Project[] = [
@@ -20,7 +19,6 @@ export const projects: Project[] = [
     tech: 'Next.js, Supabase, Drizzle, PostgreSQL, BullMQ, Redis, Gemini, Stripe, Payload CMS, Bun WebSockets, WordPress (PHP)',
     live: 'https://ghost.blog',
     blog: 'https://blog.shivaraj110.com/post/rearchitecting-ai-content-pipeline-bullmq-redis-websockets',
-    freelance: true,
   },
   {
     name: 'Codrop',

@@ -14,7 +14,6 @@ function Card({ project, index, downloads }: { project: Project; index: number; 
       <div className="card-top text-sm">
         <span>
           {String(index + 1).padStart(2, '0')}
-          {project.freelance && <span className="badge">Freelance</span>}
         </span>
         <span>{project.tag}</span>
       </div>
