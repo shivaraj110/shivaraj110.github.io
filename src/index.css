@@ -216,8 +216,7 @@ button {
   outline-offset: -10px;
 }
 
-.fig-bar button,
-.discord button {
+.fig-bar button {
   min-height: 48px;
   padding: 0 20px;
   border: 0;
@@ -229,15 +228,15 @@ button {
 }
 
 /* pressing a control cuts its corner off */
-:is(.fig-bar, .discord) button:hover:enabled {
+.fig-bar button:hover:enabled {
   clip-path: polygon(0 0, 100% 0, 100% 58%, 88% 100%, 0 100%);
 }
 
-:is(.fig-bar, .discord) button:active:enabled {
+.fig-bar button:active:enabled {
   clip-path: polygon(0 30%, 8% 0, 100% 0, 100% 58%, 88% 100%, 0 100%);
 }
 
-:is(.fig-bar, .discord) button:focus-visible {
+.fig-bar button:focus-visible {
   outline: 4px solid var(--red);
   outline-offset: -8px;
 }
@@ -945,22 +944,42 @@ button {
   color: var(--ink);
 }
 
-.elsewhere {
+.socials {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 28px;
+  gap: 10px;
 }
 
-.elsewhere a {
-  display: inline-block;
-  padding-block: 9px;
+.socials a,
+.socials button {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
 }
 
-.discord {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
+.socials :is(a, button):hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.socials :is(a, button):focus-visible {
+  outline: 4px solid var(--paper);
+  outline-offset: -8px;
+}
+
+.socials svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* holds its line, so nothing moves when the message appears */
+.copied {
+  min-height: 1.55em;
   font-weight: 700;
 }
 
@@ -1045,6 +1064,11 @@ button {
 }
 
 @media (max-width: 600px) {
+  .socials :is(a, button) {
+    width: 48px;
+    height: 48px;
+  }
+
   .machine span {
     right: 12px;
     font-size: 1rem;

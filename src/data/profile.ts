@@ -18,7 +18,7 @@ export const links = [
   { label: 'X', href: 'https://x.com/shivaraj_does' },
   { label: 'Blog', href: 'https://blog.shivaraj110.com' },
   { label: 'Sponsor', href: 'https://github.com/sponsors/shivaraj110' },
-]
+] as const
 
 export const skills = [
   'TypeScript', 'JavaScript', 'Python', 'C', 'React', 'Next.js', 'Remix', 'React Native', 'Tailwind', 'Node.js', 'Express',

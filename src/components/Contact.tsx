@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { availability, discord, email, links } from '../data/profile'
+import { Icon } from './Icon'
 
 export function Contact() {
   const [status, setStatus] = useState('')
@@ -7,10 +8,9 @@ export function Contact() {
   const copyDiscord = async () => {
     try {
       await navigator.clipboard.writeText(discord)
-      setStatus('Copied')
-      setTimeout(() => setStatus(''), 2000)
+      setStatus(`Copied my Discord name, ${discord}`)
     } catch {
-      setStatus('Select the name to copy it')
+      setStatus(`I’m ${discord} on Discord`)
     }
   }
 
@@ -25,21 +25,23 @@ export function Contact() {
         <a className="email" href={`mailto:${email}`}>
           {email}
         </a>
-        <ul className="elsewhere">
+        <ul className="socials">
           {links.map((l) => (
             <li key={l.label}>
-              <a href={l.href} target="_blank" rel="noopener">
-                {l.label}
+              <a href={l.href} target="_blank" rel="noopener" aria-label={l.label} title={l.label}>
+                <Icon name={l.label} />
               </a>
             </li>
           ))}
+          {/* Discord has no profile link for a username, so this one copies it */}
+          <li>
+            <button type="button" onClick={copyDiscord} aria-label={`Copy my Discord name, ${discord}`} title={`Discord: ${discord}`}>
+              <Icon name="Discord" />
+            </button>
+          </li>
         </ul>
-        <p className="discord">
-          Discord: <span>{discord}</span>
-          <button type="button" onClick={copyDiscord}>
-            Copy
-          </button>
-          <span role="status">{status}</span>
+        <p className="copied" role="status">
+          {status}
         </p>
       </div>
     </section>
