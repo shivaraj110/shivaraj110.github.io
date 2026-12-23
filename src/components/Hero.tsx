@@ -1,40 +1,62 @@
-import { motion } from 'motion/react'
-import { FitText } from './FitText'
-import { Clock } from './Clock'
-
-export const nav = [
-  { label: 'Work', href: '#work' },
-  { label: 'About', href: '#about' },
-  { label: 'Contact', href: '#contact' },
-]
+import { useEffect, useRef, useState } from 'react'
+import { mountCover } from '../cover'
+import { intro, introJa } from '../data/profile'
 
 export function Hero() {
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const cover = useRef<ReturnType<typeof mountCover> | null>(null)
+  const [japanese, setJapanese] = useState(false)
+  const pause = useRef(0)
+  const byMouse = useRef(false)
+
+  useEffect(() => {
+    const c = mountCover(canvas.current!)
+    cover.current = c
+    return () => {
+      clearTimeout(pause.current)
+      c.destroy()
+    }
+  }, [])
+
+  useEffect(() => cover.current?.setJapanese(japanese), [japanese])
+
+  // wait a moment, so a flick passing over the panel does not translate the page
+  const hover = (e: React.PointerEvent, next: boolean) => {
+    if (e.pointerType !== 'mouse') return
+    clearTimeout(pause.current)
+    pause.current = window.setTimeout(() => setJapanese(next), next ? 110 : 220)
+  }
+
   return (
-    <header className="hero">
-      <h1 style={{ margin: 0 }}>
-        <FitText text="Shivaraj" className="display hero-name" />
-      </h1>
-      <motion.div
-        className="hero-info"
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.5, ease: 'easeOut' }}
+    <header className="cover">
+      <h1 className="sr-only">Shivaraj, software engineer</h1>
+      <canvas ref={canvas} aria-hidden="true" />
+      <nav aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div
+        className={`caption${japanese ? ' is-ja' : ''}`}
+        onPointerEnter={(e) => hover(e, true)}
+        onPointerLeave={(e) => hover(e, false)}
       >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 40 }}>
-          <p className="text-md" style={{ margin: 0, maxWidth: 400 }}>
-            Shivaraj is a software engineer building web apps, CLI tools and mobile applications, mostly in TypeScript and
-            Rust.
-          </p>
-          <Clock />
-        </div>
-        <nav className="hero-nav">
-          {nav.map((n) => (
-            <a key={n.href} href={n.href} className="nav-link">
-              {n.label}
-            </a>
-          ))}
-        </nav>
-      </motion.div>
+        <p aria-hidden={japanese}>{intro}</p>
+        <p className="ja" lang="ja" aria-hidden={!japanese}>
+          <span>{introJa}</span>
+        </p>
+        {/* hover does it for a mouse; this is for touch and keyboard */}
+        <button
+          type="button"
+          aria-label={japanese ? 'Show in English' : 'Show in Japanese'}
+          onPointerDown={(e) => {
+            byMouse.current = e.pointerType === 'mouse'
+          }}
+          onClick={(e) => {
+            if (e.detail === 0 || !byMouse.current) setJapanese((j) => !j)
+          }}
+        />
+      </div>
     </header>
   )
 }

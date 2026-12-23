@@ -1,0 +1,114 @@
+<!doctype html>
+<!-- Source of public/og-4.jpg. Not part of the build: run `npm run dev`, open /og.html at 1200 x 630 and save a screenshot. -->
+<meta charset="utf-8" />
+<link rel="stylesheet" href="/src/fonts/fonts.css" />
+<style>
+  body { margin: 0; }
+  canvas { display: block; width: 1200px; height: 630px; }
+</style>
+<canvas width="1200" height="630"></canvas>
+<script type="module">
+  import { drawCharacter, drawSky } from '/src/character.ts'
+
+  const W = 1200
+  const H = 630
+  const g = document.querySelector('canvas').getContext('2d')
+  await Promise.all(['SHIVARAJ:wq', 'シヴァラージ'].map((t) => document.fonts.load('100px Dela', t)))
+
+  // the slash, from the bottom left to the top right through the face
+  const A = [395, H + 20]
+  const B = [805, -20]
+
+  function name() {
+    g.font = '100px Dela'
+    g.textAlign = 'left'
+    g.textBaseline = 'alphabetic'
+    const m = g.measureText('SHIVARAJ')
+    const w = m.actualBoundingBoxLeft + m.actualBoundingBoxRight
+    const h = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent
+    g.save()
+    g.translate(34, 34 + 330)
+    g.scale((W - 68) / w, 330 / h)
+    g.fillStyle = '#fff'
+    g.fillText('SHIVARAJ', m.actualBoundingBoxLeft, -m.actualBoundingBoxDescent)
+    g.restore()
+  }
+
+  function figure(kind) {
+    g.save()
+    g.translate(600 - 400 * 0.7, 122)
+    g.scale(0.7, 0.7)
+    drawCharacter(g, kind)
+    g.restore()
+  }
+
+  function focusLines(cx, cy) {
+    let seed = 7
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+    for (let i = 0; i < 110; i++) {
+      const a = (i / 110) * Math.PI * 2 + rnd() * 0.05
+      const near = 330 + rnd() * 280
+      const half = 0.004 + rnd() * 0.013
+      g.fillStyle = i % 4 ? '#c0170c' : '#000'
+      g.beginPath()
+      g.moveTo(cx + Math.cos(a) * near, cy + Math.sin(a) * near)
+      g.lineTo(cx + Math.cos(a - half) * 1400, cy + Math.sin(a - half) * 1400)
+      g.lineTo(cx + Math.cos(a + half) * 1400, cy + Math.sin(a + half) * 1400)
+      g.fill()
+    }
+  }
+
+  // colour side
+  // clear blue behind the name, clouds only below it
+  g.fillStyle = '#1268d8'
+  g.fillRect(0, 0, W, H)
+  g.save()
+  g.translate(0, 300)
+  drawSky(g, W, H)
+  g.restore()
+  name()
+  figure('colour')
+
+  // ink side
+  g.save()
+  g.beginPath()
+  g.moveTo(-10, -20)
+  g.lineTo(...B)
+  g.lineTo(...A)
+  g.lineTo(-10, H + 20)
+  g.clip()
+  g.fillStyle = '#ec2a1c'
+  g.fillRect(0, 0, W, H)
+  focusLines(600, 300)
+  name()
+  figure('ink')
+  g.restore()
+
+  // the blade's path
+  for (const [w, c] of [[26, '#000'], [12, '#fff']]) {
+    g.strokeStyle = c
+    g.lineWidth = w
+    g.beginPath()
+    g.moveTo(...A)
+    g.lineTo(...B)
+    g.stroke()
+  }
+
+  // what a thumbnail still has room to say
+  const label = (text, size, x, y, right) => {
+    g.font = `${size}px Dela`
+    g.textBaseline = 'alphabetic'
+    g.textAlign = 'left'
+    const w = g.measureText(text).width + size * 0.9
+    const h = size * 1.75
+    const left = right ? x - w : x
+    g.fillStyle = '#000'
+    g.fillRect(left, y - h, w, h)
+    g.fillStyle = '#fff'
+    g.fillText(text, left + size * 0.45, y - h * 0.31)
+  }
+  label('Software', 40, 34, H - 34 - 70)
+  label('engineer', 40, 34, H - 34)
+  label('shivaraj110.com', 30, W - 34, H - 34, true)
+  document.title = 'ready'
+</script>

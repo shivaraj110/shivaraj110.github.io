@@ -1,45 +1,47 @@
 import { useState } from 'react'
-import { motion } from 'motion/react'
-import { discord, links } from '../data/profile'
+import { availability, discord, email, links } from '../data/profile'
 
 export function Contact() {
-  const [copied, setCopied] = useState(false)
+  const [status, setStatus] = useState('')
 
-  const copyDiscord = () => {
-    navigator.clipboard.writeText(discord)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
+  const copyDiscord = async () => {
+    try {
+      await navigator.clipboard.writeText(discord)
+      setStatus('Copied')
+      setTimeout(() => setStatus(''), 2000)
+    } catch {
+      setStatus('Select the name to copy it')
+    }
   }
 
-  const rows = [links.email, links.github, links.x, links.blog, links.sponsor]
-
   return (
-    <motion.section
-      id="contact"
-      className="section"
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.6, ease: 'easeOut' }}
-    >
-      <h2 className="display h1-white" style={{ margin: 0 }}>
-        Contact
-      </h2>
-      <p className="text-lg" style={{ margin: '40px 0 0', maxWidth: 560 }}>
-        Get in touch. Always happy to talk about tools, side projects, or new work.
-      </p>
-      <div className="contact-rows">
-        {rows.map((r) => (
-          <a key={r.label} href={r.href} target={r.href.startsWith('http') ? '_blank' : undefined} rel="noopener" className="row">
-            <span>{r.label}</span>
-            <span className="value">{r.value}</span>
-          </a>
-        ))}
-        <button onClick={copyDiscord} className="row">
-          <span>Discord</span>
-          <span className="value">{copied ? 'Copied!' : discord}</span>
-        </button>
+    <section id="contact">
+      <span className="tsuzuku" lang="ja" aria-hidden="true">
+        つづく
+      </span>
+      <div>
+        <h2>To be continued</h2>
+        <p className="lead">{availability} Always happy to talk about tools, too.</p>
+        <a className="email" href={`mailto:${email}`}>
+          {email}
+        </a>
+        <ul className="elsewhere">
+          {links.map((l) => (
+            <li key={l.label}>
+              <a href={l.href} target="_blank" rel="noopener">
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className="discord">
+          Discord: <span>{discord}</span>
+          <button type="button" onClick={copyDiscord}>
+            Copy
+          </button>
+          <span role="status">{status}</span>
+        </p>
       </div>
-    </motion.section>
+    </section>
   )
 }
